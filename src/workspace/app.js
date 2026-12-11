@@ -56,11 +56,20 @@ export function createWorkspace(root, sample, storage) {
   }
 
   function locateAnywhere(groupId, entryId, field = 'value') {
-    if (session.groupId !== groupId) switchGroup(groupId);
+    if (field === 'note' && session.collapsed) {
+      session.revealed = new Set([entryId]);
+    }
+    let rebuilt = false;
+    if (session.groupId !== groupId) {
+      switchGroup(groupId);
+      rebuilt = true;
+    }
     if (!session.viewEntries.some(entry => entry.id === entryId)) {
       session.setPreference('filter', 'all');
       repaint();
+      rebuilt = true;
     }
+    if (!rebuilt) sheet.applyAppearance(session);
     return locate(entryId, field);
   }
 
@@ -137,6 +146,7 @@ export function createWorkspace(root, sample, storage) {
 
   function toggleDetails() {
     session.collapsed = !session.collapsed;
+    if (session.collapsed) session.revealed.clear();
     sheet.applyAppearance(session);
     notice.tell(session.collapsed ? '已收起校勘细节' : '已展开校勘细节');
   }

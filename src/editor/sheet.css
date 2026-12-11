@@ -206,13 +206,8 @@
     display: none;
   }
 
-  .sheet[data-collapsed="true"] .proof-details {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    overflow: hidden;
-    clip-path: inset(50%);
+  .sheet[data-collapsed="true"] .proof-details[hidden] {
+    display: none;
   }
 
   .sheet[data-layout="compact"] .proof-grid {

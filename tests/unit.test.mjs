@@ -60,6 +60,19 @@ test('当前组和跨组检索按审改结果找条目', () => {
   assert.equal(searchEntries(session, '盐度 回查专用字样')[0].entry.id, 'S02');
 });
 
+test('回查展开的校注随重开清空，折叠状态不写入存档', () => {
+  const store = memoryStore();
+  const session = new ReviewSession(sample, store);
+  session.collapsed = true;
+  session.revealed = new Set(['S05']);
+  session.reset();
+  assert.equal(session.collapsed, false);
+  assert.equal(session.revealed.size, 0);
+  const reopened = new ReviewSession(sample, store);
+  assert.equal(reopened.collapsed, false);
+  assert.equal(reopened.revealed.size, 0);
+});
+
 test('交接包可回读工作值，分页恰好覆盖条目', () => {
   const session = new ReviewSession(sample);
   session.update('S05', 'unit', 'mS/cm');

@@ -17,6 +17,7 @@ export class ReviewSession {
     this.fieldMode = 'all';
     this.reference = false;
     this.collapsed = false;
+    this.revealed = new Set();
     this.revision = 0;
     this.overrides = new Map();
     this.placement = null;
@@ -158,6 +159,7 @@ export class ReviewSession {
     this.fieldMode = 'all';
     this.reference = false;
     this.collapsed = false;
+    this.revealed = new Set();
     this.revision = 0;
     this.placement = null;
     this.lastTrail = [];

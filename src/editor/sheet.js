@@ -29,7 +29,10 @@ export function proofCard(entry, original, group, settings, callbacks) {
         'aria-label': '记定位 ' + entry.id
       })
     ),
-    element('div', {class: 'proof-details'},
+    element('div', {
+      class: 'proof-details',
+      hidden: settings.collapsed && !settings.revealed.has(entry.id)
+    },
       element('p', {class: 'reference-text'}, entry.description),
       element('p', {class: 'flag-label'}, '当前疑点类别：' + displayFlag(entry.flag)),
       noteFields(entry, callbacks)
@@ -94,6 +97,16 @@ export function createSheet(callbacks) {
     scroller.dataset.layout = session.layout;
     scroller.dataset.fieldMode = session.fieldMode;
     scroller.dataset.collapsed = String(session.collapsed);
+    for (const card of grid.querySelectorAll('[data-proof-card]')) {
+      const details = card.querySelector('.proof-details');
+      if (details) {
+        details.hidden = session.collapsed && !session.revealed.has(card.dataset.proofCard);
+      }
+    }
+    const active = document.activeElement;
+    if (active instanceof HTMLElement && active.closest('.proof-details[hidden]')) {
+      tools.find(tool => tool.key === 'details')?.button.focus();
+    }
     for (const tool of tools) {
       const pressed = tool.key === 'reference' ? session.reference : session.collapsed;
       text(tool.button, pressed ? tool.on : tool.off);
